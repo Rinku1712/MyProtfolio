@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-obsidian font-sans text-slate-300 antialiased; }
+::selection { background: rgba(0, 242, 254, 0.25); }
+:focus-visible { outline: 2px solid #00F2FE; outline-offset: 3px; }
+
+/* Shared glass surface: translucent slate + hairline border + blur */
+@layer components {
+  .glass {
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
